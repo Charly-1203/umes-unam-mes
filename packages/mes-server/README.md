@@ -29,6 +29,7 @@ Servidor central del MES (nivel 3 de ISA-95).
 | `mes_server.services.products` | Productos y su lista de materiales |
 | `mes_server.services.stations` | Estaciones |
 | `mes_server.services.downtime_reasons` | Motivos de paro |
+| `mes_server.services.recipes` | Recetas: versiones, pasos, parámetros y liberación |
 | `mes_server.services.validation` | Normalización de códigos y textos, verificación de permisos |
 | `mes_server.services.backups` | Respaldos de SQLite con manifiesto y verificación de integridad |
 | `mes_server.services.course_reset` | Reinicio de curso por niveles y respaldo manual |
@@ -36,6 +37,7 @@ Servidor central del MES (nivel 3 de ISA-95).
 | `mes_server.web.admin_pages` | Pantallas de Usuarios y Administración |
 | `mes_server.web.components` | Tablas, formularios y confirmaciones reutilizables |
 | `mes_server.web.catalog_pages` | Pantallas de catálogo y detalle de producto |
+| `mes_server.web.recipe_pages` | Lista de recetas y editor de pasos y parámetros |
 | `mes_server.web.messages` | Mensajes de error en español |
 | `mes_server.web.app` | Página raíz: decide entre inicio de sesión y la aplicación |
 | `mes_server.web.navigation` | Secciones, su permiso requerido y nombres de los roles |

@@ -188,7 +188,7 @@ class Field:
     kind: FieldKind = "text"
     read_only: bool = False
     hint: str | None = None
-    options: dict[str, str] | None = None
+    options: dict[Any, str] | None = None
 
 
 def form_dialog(

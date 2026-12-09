@@ -170,6 +170,7 @@ Mientras no existan, la aplicación muestra un ícono genérico.
 | Identidad visual | Paleta UNAM, tipografía, menú lateral y pantallas responsivas | Listo |
 | Catálogos | Productos con lista de materiales, estaciones y motivos de paro | Listo |
 | Administración | Usuarios, respaldos, reinicio de curso y bitácora | Listo |
+| Recetas | Versiones, pasos por estación, parámetros con límites e interlock | Listo |
 
 Las funcionalidades se incorporan por etapas; consulta [CONTRIBUTING.md](CONTRIBUTING.md) para
 el flujo de trabajo.

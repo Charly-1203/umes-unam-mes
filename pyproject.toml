@@ -26,7 +26,14 @@ dev = [
 package = false
 
 [tool.uv.workspace]
-members = ["packages/*"]
+# Members are listed one by one so that a stray folder under packages/ (for example, a
+# backups folder created by running the server from there) never breaks the workspace.
+members = [
+    "packages/mes-core",
+    "packages/mes-server",
+    "packages/mes-gateway",
+    "packages/mes-erp-sim",
+]
 
 [tool.uv.sources]
 mes-core = { workspace = true }

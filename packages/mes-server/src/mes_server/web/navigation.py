@@ -62,6 +62,7 @@ MODULES: tuple[Module, ...] = (
         "list_alt",
         "Pasos, parámetros y límites de cada producto.",
         Permission.MANAGE_PRODUCT_DEFINITION,
+        available=True,
     ),
     Module(
         "/orders",

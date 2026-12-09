@@ -16,6 +16,9 @@ from mes_server.web.messages import GENERIC_ERROR, describe, describe_usage
     [
         (ValidationError("x", code="blank", field="name"), "El nombre es obligatorio."),
         (ValidationError("x", code="too_long", field="code"), "El código es demasiado largo."),
+        (ValidationError("x", code="too_long", field="description"),
+         "La descripción es demasiado larga."),
+        (ValidationError("x", code="blank", field="operation"), "La operación es obligatoria."),
         (ValidationError("x", code="not_positive", field="quantity"),
          "La cantidad debe ser mayor que cero."),
         (ValidationError("x", code="not_a_number", field="quantity"),

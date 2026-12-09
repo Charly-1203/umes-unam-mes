@@ -503,3 +503,42 @@ body {
 .mes-panel--danger {
   border-top: 4px solid #c10015;
 }
+
+/* ---------------------------------------------------------------------------------------- */
+/* Recipes                                                                                  */
+/* ---------------------------------------------------------------------------------------- */
+.mes-chip--draft {
+  background: #fbf1d6;
+  color: var(--mes-accent-text);
+}
+
+.mes-dialog--wide {
+  width: 760px;
+}
+
+.mes-parameter-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 2fr) repeat(3, minmax(70px, 1fr)) minmax(70px, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+}
+
+.mes-field-error {
+  font-size: 12px;
+  color: #c10015;
+}
+
+.mes-route-stop {
+  font-weight: 700;
+  color: var(--mes-primary);
+  background: var(--mes-primary-tint);
+  border-radius: 8px;
+  padding: 4px 12px;
+}
+
+@media (max-width: 600px) {
+  .mes-parameter-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}

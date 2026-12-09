@@ -129,6 +129,29 @@ Una receta nace en `draft`, se libera (`released`) cuando ya tiene pasos y queda
 cambiarla se crea una nueva versión y la anterior pasa a `obsolete`. Las órdenes conservan la
 versión con la que se produjeron, lo que mantiene la trazabilidad.
 
+| Regla | Motivo |
+|---|---|
+| Solo un borrador puede editarse | Lo liberado ya pudo usarse en producción |
+| Un producto tiene a lo sumo un borrador | Nadie edita dos versiones que compiten entre sí |
+| Liberar una versión vuelve obsoleta a la liberada anterior | Cada producto tiene una sola receta vigente para órdenes nuevas |
+| Para liberar: al menos un paso, producto activo y todas sus estaciones activas | No se libera una receta que no podría ejecutarse |
+| Solo un borrador puede borrarse | Las versiones liberadas y obsoletas son historia; las quita el reinicio de curso |
+| Una nueva versión copia los pasos de la que se elija | Cambiar un parámetro no obliga a recapturar la receta |
+
+### Parámetros de un paso
+
+Cada paso guarda una lista de parámetros en `recipe_steps.parameters` (JSON). Cada parámetro tiene
+`name`, `minimum`, `maximum`, `nominal` y `unit`; todos salvo el nombre son opcionales y los
+límites son inclusivos.
+
+El nombre es también la clave con la que la estación reportará la medición, por eso sigue las
+reglas de un nombre de variable: empieza con minúscula y solo usa minúsculas, dígitos y guion bajo,
+hasta 32 caracteres (`torque`, `leak_rate`). No puede repetirse dentro del paso, y el mínimo no
+puede ser mayor que el máximo.
+
+La **operación** de un paso es un código en mayúsculas (`SCREW`, `TEST`) que el gateway enviará
+al PLC para pedirle qué hacer.
+
 ### Trazabilidad
 
 Cada ejecución de un paso sobre una pieza genera un `execution_record`, incluidos los intentos

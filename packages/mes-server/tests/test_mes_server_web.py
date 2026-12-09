@@ -103,7 +103,7 @@ async def test_permitted_module_opens(engine, visitor):
     add_user(engine, "eng", Role.PROCESS_ENGINEER)
     await sign_in(visitor, "eng")
     await visitor.should_see("Hola,")
-    await visitor.open("/recipes")
+    await visitor.open("/production")
     await visitor.should_see("Esta sección está en construcción.")
 
 
@@ -139,14 +139,14 @@ async def test_active_section_is_highlighted_in_the_menu(engine, visitor):
     add_user(engine, "eng", Role.PROCESS_ENGINEER)
     await sign_in(visitor, "eng")
     await visitor.should_see("Hola,")
-    await visitor.open("/recipes")
+    await visitor.open("/production")
     await visitor.should_see("Esta sección está en construcción.")
     active = [
         element
-        for element in visitor.find("Recetas").elements
+        for element in visitor.find("Producción").elements
         if "mes-nav-item--active" in (element.parent_slot.parent.classes or [])
     ]
-    assert active, "the Recetas menu item should be marked as active"
+    assert active, "the Producción menu item should be marked as active"
 
 
 async def test_top_bar_shows_the_current_section(engine, visitor):
