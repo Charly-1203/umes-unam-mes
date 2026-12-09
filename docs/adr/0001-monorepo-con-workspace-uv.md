@@ -28,5 +28,8 @@ Un monorepo con un workspace de uv y cuatro paquetes independientes en `packages
 - Cada componente declara solo sus propias dependencias, así que el gateway se instala ligero.
 - Las reglas de dependencia (por ejemplo, el gateway no puede depender del servidor) se validan
   con pruebas.
+- Los miembros del workspace se listan uno por uno en el `pyproject.toml` raíz, no con un
+  comodín: así una carpeta ajena dentro de `packages/` (por ejemplo, respaldos creados al correr
+  el servidor desde ahí) no impide instalar el entorno. Un paquete nuevo se agrega a esa lista.
 - Si un paquete llega a reutilizarse fuera del proyecto, puede extraerse a su propio repositorio
   sin cambiar su código.

@@ -20,6 +20,9 @@ FIELD_LABELS: dict[str, str] = {
     "role": "El rol",
     "password_confirm": "La confirmación",
     "confirmation": "La confirmación",
+    "operation": "La operación",
+    "station_id": "La estación",
+    "product_id": "El producto",
 }
 """How each input field is named at the start of a sentence."""
 
@@ -53,6 +56,11 @@ def _field(error: ServiceError) -> str:
     return FIELD_LABELS.get(error.field or "", "El valor")
 
 
+def _agree(subject: str, masculine: str, feminine: str) -> str:
+    """Pick the adjective form that agrees with the subject's article (El/La)."""
+    return feminine if subject.startswith("La ") else masculine
+
+
 def describe(error: ServiceError) -> str:
     """Return the Spanish sentence that explains a service error.
 
@@ -65,9 +73,9 @@ def describe(error: ServiceError) -> str:
     field = _field(error)
     match error.code:
         case "blank":
-            return f"{field} es obligatorio."
+            return f"{field} es {_agree(field, 'obligatorio', 'obligatoria')}."
         case "too_long":
-            return f"{field} es demasiado largo."
+            return f"{field} es demasiado {_agree(field, 'largo', 'larga')}."
         case "code_format":
             return f"{field} solo admite letras, números, punto, guion y guion bajo, sin espacios."
         case "already_exists" if error.field == "component_code":
@@ -78,6 +86,8 @@ def describe(error: ServiceError) -> str:
             return "Ya existe un registro con ese código."
         case "not_positive":
             return f"{field} debe ser mayor que cero."
+        case "not_a_number" if error.field == "parameters":
+            return "Los límites de los parámetros deben ser números."
         case "not_a_number":
             return f"{field} debe ser un número."
         case "not_found":
@@ -104,6 +114,30 @@ def describe(error: ServiceError) -> str:
             return "Debe quedar al menos un administrador activo."
         case "confirmation":
             return "Escribe la palabra de confirmación exactamente como se indica."
+        case "draft_exists":
+            return (
+                "Este producto ya tiene una versión en borrador. Termínala o bórrala antes de "
+                "crear otra."
+            )
+        case "recipe_not_editable":
+            return "Esta versión ya no se puede modificar. Crea una nueva versión."
+        case "no_steps":
+            return "La receta necesita al menos un paso para liberarse."
+        case "inactive_product":
+            return "El producto está inactivo."
+        case "inactive_station" if error.field == "station_id":
+            return "La estación está inactiva."
+        case "inactive_station":
+            return "La receta usa estaciones inactivas. Actívalas o cambia esos pasos."
+        case "parameter_name":
+            return (
+                "Los nombres de parámetro deben empezar con letra y usar solo minúsculas, "
+                "números y guion bajo (por ejemplo, torque_final)."
+            )
+        case "duplicate_parameter":
+            return "Hay dos parámetros con el mismo nombre."
+        case "invalid_limits":
+            return "En un parámetro, el mínimo es mayor que el máximo."
         case "backup_failed":
             return "No se pudo crear el respaldo. No se borró ningún dato."
         case _:

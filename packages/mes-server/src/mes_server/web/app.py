@@ -8,7 +8,7 @@ from sqlalchemy import Engine
 
 from mes_core.permissions import has_permission
 from mes_server.db.models import User
-from mes_server.web import admin_pages, catalog_pages, pages, theme
+from mes_server.web import admin_pages, catalog_pages, pages, recipe_pages, theme
 from mes_server.web import session as web_session
 from mes_server.web.navigation import MODULES, Module, find_module
 
@@ -31,6 +31,7 @@ def build_screens(database_url: str | None, backup_dir: Path | None) -> dict[str
         "/products": catalog_pages.products_page,
         "/stations": catalog_pages.stations_page,
         "/downtime-reasons": catalog_pages.downtime_reasons_page,
+        "/recipes": recipe_pages.recipes_page,
         "/users": admin_pages.users_page,
         "/admin": lambda engine, user: admin_pages.admin_page(
             engine, user, database_url or "", backup_dir if database_url else None
@@ -91,6 +92,15 @@ def build_root(
             lambda: section(
                 products_module,
                 lambda: catalog_pages.product_detail_page(engine, user, product_id),
+            ),
+        )
+        recipes_module = find_module("/recipes")
+        routes["/recipes/{recipe_id}"] = lambda recipe_id: shell.show(
+            recipes_module.path,
+            recipes_module.title,
+            lambda: section(
+                recipes_module,
+                lambda: recipe_pages.recipe_detail_page(engine, user, recipe_id),
             ),
         )
         ui.sub_pages(routes)
